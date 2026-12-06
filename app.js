@@ -12,13 +12,12 @@ const firebaseConfig = {
   appId: '1:100115068514:web:37071db4148e2f7f8e833b',
   measurementId: 'G-GNQK4B1TMF'
 };
-
 const configured = !Object.values(firebaseConfig).some(v => v.startsWith('YOUR_'));
 const app = configured ? initializeApp(firebaseConfig) : null;
 const auth = app ? getAuth(app) : null;
 const db = app ? getFirestore(app) : null;
 const $ = id => document.getElementById(id);
-let currentUser = null, isAdmin = false, stops = [];
+let currentUser = null, isAdmin = false, stops = [], registering = false;
 const toast = text => { $('toast').textContent = text; $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2600); };
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateText = value => value?.toDate ? value.toDate().toLocaleString('zh-CN') : '刚刚';
@@ -40,13 +39,19 @@ $('authForm').addEventListener('submit', async e => {
 $('registerBtn').addEventListener('click', async () => {
   if (!auth) return;
   try {
+    registering = true;
     const cred = await createUserWithEmailAndPassword(auth, $('email').value.trim(), $('password').value);
     await setDoc(doc(db, 'users', cred.user.uid), { email: cred.user.email, admin: false, banned: false, createdAt: serverTimestamp() });
     await setDoc(doc(db, 'userProfiles', cred.user.uid), { email: cred.user.email, uid: cred.user.uid });
     await signOut(auth);
     $('password').value = '';
     $('authMessage').textContent = '账号创建成功，请使用邮箱和密码登录。';
-  } catch (err) { $('authMessage').textContent = humanError(err); }
+    registering = false;
+  } catch (err) {
+    $('authMessage').textContent = humanError(err);
+  } finally {
+    registering = false;
+  }
 });
 $('postForm').addEventListener('submit', async e => {
   e.preventDefault(); const text = $('postText').value.trim(); if (!text) return;
@@ -88,6 +93,7 @@ $('adminPanel').addEventListener('click', async e => {
   } catch (err) { toast(humanError(err)); }
 });
 if (auth) onAuthStateChanged(auth, async user => {
+  if (registering) return;
   stopAll(); currentUser = null; isAdmin = false;
   $('appPanel').classList.add('hidden'); $('adminPanel').classList.add('hidden'); $('adminLink').classList.add('hidden');
   $('authPanel').classList.remove('hidden');
