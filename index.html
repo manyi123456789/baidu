@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微光社区</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">COMMUNITY SPACE</span>
+        <h1>微光社区</h1>
+      </div>
+      <div id="userArea" class="user-area"></div>
+    </header>
+
+    <section id="authPanel" class="auth-panel">
+      <div class="auth-copy">
+        <span class="eyebrow">WELCOME</span>
+        <h2>分享想法，和真实的人交流。</h2>
+        <p>注册后可以发布公开动态、参与群聊和发送私聊。私聊只对参与者可见，社区管理员无法读取私聊内容。</p>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label>邮箱<input id="email" type="email" required placeholder="you@example.com" /></label>
+        <label>密码<input id="password" type="password" required minlength="6" placeholder="至少 6 位" /></label>
+        <div class="auth-actions"><button type="submit" data-mode="login">登录</button><button type="button" class="secondary" id="registerBtn">注册账号</button></div>
+        <p id="authMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="chat-tabs"><button class="tab active" data-view="feedView">公开动态</button><button class="tab" data-view="groupView">群聊</button><button class="tab" data-view="directView">私聊</button></div>
+      <div class="layout">
+        <section class="feed-column">
+          <div id="feedView" class="chat-view">
+            <form id="postForm" class="composer">
+              <textarea id="postText" maxlength="500" required placeholder="此刻有什么想分享？"></textarea>
+              <div class="composer-footer"><span id="postCount">0 / 500</span><button type="submit">发布动态</button></div>
+            </form>
+            <div id="feed" class="feed"></div>
+          </div>
+          <div id="groupView" class="chat-view hidden">
+            <div class="section-title"><h2>群聊</h2><p class="muted">所有登录成员可见；管理员只管理群聊公开内容。</p></div>
+            <form id="groupForm" class="composer"><textarea id="groupText" maxlength="500" required placeholder="发送群聊消息"></textarea><div class="composer-footer"><span id="groupCount">0 / 500</span><button type="submit">发送</button></div></form>
+            <div id="groupMessages" class="feed"></div>
+          </div>
+          <div id="directView" class="chat-view hidden">
+            <div class="section-title"><h2>私聊</h2><p class="muted">只有你和指定收件人可见，管理员无法读取。</p></div>
+            <form id="directForm" class="composer"><label>收件人账号 ID<input id="directTo" required placeholder="粘贴对方的 Firebase UID" /></label><textarea id="directText" maxlength="500" required placeholder="发送私聊消息"></textarea><div class="composer-footer"><button type="submit">发送私聊</button></div></form>
+            <div id="directMessages" class="feed"></div>
+          </div>
+        </section>
+        <aside class="side-panel">
+          <div class="panel-heading"><span class="eyebrow">YOUR SPACE</span><h3>账号中心</h3></div>
+          <p id="profileEmail" class="muted"></p>
+          <p class="uid-label">你的账号 ID</p><code id="profileUid" class="uid-value"></code>
+          <button id="adminLink" class="secondary hidden">打开管理后台</button>
+          <p class="privacy-note">动态和群聊对成员公开。私聊仅参与者可见；管理员无权读取。请勿发送密码或财务信息。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="hidden admin-panel">
+      <div class="panel-heading"><span class="eyebrow">ADMIN</span><h2>社区管理</h2><p class="muted">可管理公开动态、群聊、举报和账号；私聊集合不对管理员开放。</p></div>
+      <h3>动态</h3><div id="adminPosts" class="admin-feed"></div>
+      <h3>群聊</h3><div id="adminGroups" class="admin-feed"></div>
+      <h3>待处理举报</h3><div id="adminReports" class="admin-feed"></div>
+      <h3>账号</h3><div id="adminUsers" class="admin-feed"></div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
