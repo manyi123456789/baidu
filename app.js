@@ -4,11 +4,15 @@ import { getFirestore, collection, addDoc, doc, getDoc, getDocs, setDoc, updateD
 
 // Paste the Firebase web app config here. Never put service-account credentials in this file.
 const firebaseConfig = {
-  apiKey: 'YOUR_FIREBASE_WEB_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  appId: 'YOUR_FIREBASE_APP_ID'
+  apiKey: 'AIzaSyAP66HJH1Zrd6tPhCBF5cblU5mU5_bFI00',
+  authDomain: 'baidu-8cb9d.firebaseapp.com',
+  projectId: 'baidu-8cb9d',
+  storageBucket: 'baidu-8cb9d.firebasestorage.app',
+  messagingSenderId: '100115068514',
+  appId: '1:100115068514:web:37071db4148e2f7f8e833b',
+  measurementId: 'G-GNQK4B1TMF'
 };
+
 const configured = !Object.values(firebaseConfig).some(v => v.startsWith('YOUR_'));
 const app = configured ? initializeApp(firebaseConfig) : null;
 const auth = app ? getAuth(app) : null;
